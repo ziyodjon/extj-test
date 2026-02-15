@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>ExtJS Test</title>
+
+    <!-- <link
+      rel="stylesheet"
+      href="ext/build/classic/theme-crisp/resources/theme-crisp-all.css"
+    /> -->
+    <link
+      rel="stylesheet"
+      href="ext/build/packages/ext-theme-classic/build//resources/ext-theme-classic-all.css"
+    />
+    <script src="ext/build/ext-all.js"></script>
+  </head>
+  <body>
+    <script>
+      Ext.application({
+        name: "MyApp",
+
+        appFolder: "app",
+
+        models: ["User"],
+        stores: ["Users"],
+        views: ["Main"],
+
+        launch: function () {
+          var isLoggedIn = localStorage.getItem("isLoggedIn");
+
+          if (isLoggedIn === "true") {
+            Ext.create("MyApp.view.Main");
+          } else {
+            Ext.create("MyApp.view.login.Login");
+          }
+        },
+      });
+    </script>
+  </body>
+</html>
